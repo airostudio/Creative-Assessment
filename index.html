@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Creative Spark Assessment | Discover Your Creative Genius</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="animated-bg">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+        <div class="gradient-orb orb-4"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <span class="spark">✦</span>
+                </div>
+                <h1>Creative<span class="highlight">Spark</span></h1>
+            </div>
+            <p class="tagline">Unlock Your Creative Potential</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressContainer" style="display: none;">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span class="progress-text" id="progressText">Question 1 of 15</span>
+        </div>
+
+        <!-- Screens Container -->
+        <main class="screens">
+            <!-- Welcome Screen -->
+            <section class="screen active" id="welcomeScreen">
+                <div class="welcome-content">
+                    <div class="hero-badge">
+                        <span class="badge-icon">🎨</span>
+                        <span>World-Class Assessment</span>
+                    </div>
+                    <h2 class="hero-title">Discover Your <span class="gradient-text">Creative Mind</span></h2>
+                    <p class="hero-description">
+                        Take our scientifically-designed creative assessment inspired by leading tools like
+                        Ipsos Creative|Spark, Kahoot!, and CCL's Benchmarks for Executives.
+                    </p>
+
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon">🧠</div>
+                            <h3>Cognitive Creativity</h3>
+                            <p>Measure your divergent thinking abilities</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">💡</div>
+                            <h3>Innovation Potential</h3>
+                            <p>Discover your unique creative strengths</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">🎯</div>
+                            <h3>Problem Solving</h3>
+                            <p>Evaluate your creative solutions</p>
+                        </div>
+                        <div class="feature-card">
+                            <div class="feature-icon">✨</div>
+                            <h3>Artistic Vision</h3>
+                            <p>Explore your visual creativity</p>
+                        </div>
+                    </div>
+
+                    <div class="pricing-banner">
+                        <div class="original-price">
+                            <span class="strikethrough">$9.99</span>
+                            <span class="discount-badge">70% OFF</span>
+                        </div>
+                        <div class="sale-price">
+                            <span class="currency">$</span>
+                            <span class="amount">2.99</span>
+                            <span class="period">one-time</span>
+                        </div>
+                        <p class="pricing-note">Limited time offer • Results emailed instantly</p>
+                    </div>
+
+                    <button class="btn btn-primary btn-large" onclick="showScreen('registrationScreen')">
+                        <span>Start Your Assessment</span>
+                        <span class="btn-arrow">→</span>
+                    </button>
+
+                    <div class="trust-indicators">
+                        <div class="trust-item">
+                            <span class="trust-icon">🔒</span>
+                            <span>Secure Payment</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">⚡</span>
+                            <span>Instant Results</span>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon">🌟</span>
+                            <span>50,000+ Users</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Registration Screen -->
+            <section class="screen" id="registrationScreen">
+                <div class="registration-content">
+                    <div class="form-header">
+                        <div class="step-indicator">
+                            <span class="step active">1</span>
+                            <span class="step-line"></span>
+                            <span class="step">2</span>
+                            <span class="step-line"></span>
+                            <span class="step">3</span>
+                        </div>
+                        <h2>Let's Get Started!</h2>
+                        <p>Enter your details to begin the assessment</p>
+                    </div>
+
+                    <form id="registrationForm" class="registration-form">
+                        <div class="form-group">
+                            <label for="firstName">
+                                <span class="label-icon">👤</span>
+                                First Name
+                            </label>
+                            <input type="text" id="firstName" name="firstName" required placeholder="Enter your first name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastName">
+                                <span class="label-icon">👤</span>
+                                Last Name
+                            </label>
+                            <input type="text" id="lastName" name="lastName" required placeholder="Enter your last name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">
+                                <span class="label-icon">✉️</span>
+                                Email Address
+                            </label>
+                            <input type="email" id="email" name="email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">
+                                <span class="label-icon">📱</span>
+                                Phone Number
+                            </label>
+                            <input type="tel" id="phone" name="phone" required placeholder="+1 (555) 000-0000">
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" required>
+                                <span class="checkmark"></span>
+                                <span>I agree to the <a href="#" class="link">Terms of Service</a> and <a href="#" class="link">Privacy Policy</a></span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <span>Continue to Assessment</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                    </form>
+
+                    <button class="btn-back" onclick="showScreen('welcomeScreen')">
+                        ← Back to Home
+                    </button>
+                </div>
+            </section>
+
+            <!-- Assessment Screen -->
+            <section class="screen" id="assessmentScreen">
+                <div class="assessment-content">
+                    <div class="question-container" id="questionContainer">
+                        <!-- Questions will be dynamically inserted here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Screen -->
+            <section class="screen" id="paymentScreen">
+                <div class="payment-content">
+                    <div class="completion-badge">
+                        <span class="completion-icon">🎉</span>
+                        <h2>Assessment Complete!</h2>
+                        <p>You're just one step away from discovering your creative profile</p>
+                    </div>
+
+                    <div class="results-preview">
+                        <h3>Your Results Include:</h3>
+                        <ul class="results-list">
+                            <li><span class="check">✓</span> Creative Quotient (CQ) Score</li>
+                            <li><span class="check">✓</span> Detailed Creativity Profile</li>
+                            <li><span class="check">✓</span> Strengths & Growth Areas</li>
+                            <li><span class="check">✓</span> Personalized Recommendations</li>
+                            <li><span class="check">✓</span> Comparison with Global Averages</li>
+                        </ul>
+                    </div>
+
+                    <div class="payment-card">
+                        <div class="payment-header">
+                            <h3>Unlock Your Results</h3>
+                            <div class="payment-price">
+                                <span class="original">$9.99</span>
+                                <span class="current">$2.99</span>
+                            </div>
+                        </div>
+
+                        <form id="paymentForm" class="payment-form">
+                            <div class="form-group">
+                                <label for="cardHolder">Cardholder Name</label>
+                                <input type="text" id="cardHolder" placeholder="Name on card" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cardElement">Card Details</label>
+                                <div id="cardElement" class="stripe-element"></div>
+                                <div id="cardErrors" class="card-errors"></div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-large btn-pay" id="payButton">
+                                <span class="btn-text">Pay $2.99 & Get Results</span>
+                                <span class="btn-loading" style="display: none;">
+                                    <span class="spinner"></span>
+                                    Processing...
+                                </span>
+                            </button>
+                        </form>
+
+                        <div class="security-badges">
+                            <span class="badge">🔒 SSL Secured</span>
+                            <span class="badge">💳 Stripe Protected</span>
+                            <span class="badge">✅ Money-back Guarantee</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Screen -->
+            <section class="screen" id="resultsScreen">
+                <div class="results-content">
+                    <div class="success-header">
+                        <div class="success-icon">✨</div>
+                        <h2>Payment Successful!</h2>
+                        <p>Your detailed results are being sent to your email</p>
+                    </div>
+
+                    <div class="score-display">
+                        <div class="score-circle">
+                            <svg viewBox="0 0 100 100">
+                                <circle class="score-bg" cx="50" cy="50" r="45"/>
+                                <circle class="score-fill" cx="50" cy="50" r="45" id="scoreCircle"/>
+                            </svg>
+                            <div class="score-value">
+                                <span class="score-number" id="scoreNumber">0</span>
+                                <span class="score-label">CQ Score</span>
+                            </div>
+                        </div>
+                        <div class="score-category" id="scoreCategory">Calculating...</div>
+                    </div>
+
+                    <div class="profile-breakdown">
+                        <h3>Your Creative Profile</h3>
+                        <div class="profile-bars">
+                            <div class="profile-bar">
+                                <div class="bar-label">
+                                    <span>🎨 Visual Creativity</span>
+                                    <span id="visualScore">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill visual" id="visualBar"></div>
+                                </div>
+                            </div>
+                            <div class="profile-bar">
+                                <div class="bar-label">
+                                    <span>💡 Ideation</span>
+                                    <span id="ideationScore">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill ideation" id="ideationBar"></div>
+                                </div>
+                            </div>
+                            <div class="profile-bar">
+                                <div class="bar-label">
+                                    <span>🧩 Problem Solving</span>
+                                    <span id="problemScore">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill problem" id="problemBar"></div>
+                                </div>
+                            </div>
+                            <div class="profile-bar">
+                                <div class="bar-label">
+                                    <span>🔄 Flexibility</span>
+                                    <span id="flexScore">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill flex" id="flexBar"></div>
+                                </div>
+                            </div>
+                            <div class="profile-bar">
+                                <div class="bar-label">
+                                    <span>🚀 Innovation</span>
+                                    <span id="innovationScore">0%</span>
+                                </div>
+                                <div class="bar-track">
+                                    <div class="bar-fill innovation" id="innovationBar"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="email-confirmation">
+                        <span class="email-icon">📧</span>
+                        <p>Full detailed report sent to: <strong id="userEmailDisplay"></strong></p>
+                    </div>
+
+                    <!-- Upsell Section -->
+                    <div class="upsell-section">
+                        <h3>Explore More Assessments</h3>
+                        <p class="upsell-intro">Unlock your full potential with our suite of premium assessments</p>
+
+                        <div class="upsell-grid" id="upsellGrid">
+                            <!-- Dynamically populated -->
+                        </div>
+
+                        <button class="btn btn-secondary btn-large" onclick="showAllTests()">
+                            View All 20 Assessments →
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Tests Modal -->
+            <div class="modal" id="allTestsModal">
+                <div class="modal-content">
+                    <button class="modal-close" onclick="closeModal()">×</button>
+                    <h2>Our Assessment Suite</h2>
+                    <p>Discover insights about yourself with our comprehensive collection</p>
+                    <div class="tests-grid" id="allTestsGrid">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2024 CreativeSpark Assessment. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Contact</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
